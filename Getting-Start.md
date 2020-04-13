@@ -41,4 +41,26 @@ cargo 1.42.0 (86334295e 2020-01-31)
 ```bash
 projects bean $ cargo new hello_cargo
      Created binary (application) `hello_cargo` package
+projects bean $ cd hello_cargo/
+hello_cargo bean $ ls -al
+staff  192  4 14 06:58 .
+staff  128  4 14 06:58 ..
+staff  288  4 14 06:58 .git
+staff    8  4 14 06:58 .gitignore
+staff  232  4 14 06:58 Cargo.toml
+staff   96  4 14 06:58 src
+hello_cargo bean $ cat Cargo.toml 
+[package]
+name = "hello_cargo"
+version = "0.1.0"
+authors = ["shadowsbean <xxxxxx@gmail.com>"]
+edition = "2018"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+hello_cargo bean $ cat src/main.rs 
+fn main() {
+    println!("Hello, world!");
+}
 ```
