@@ -9,3 +9,10 @@ check whether or not have installed Rust correctly
 rustup --version
 rustup 1.21.1 (7832b2ebe 2019-12-20)
 ```
+
+rustc
+============
+
+rustc is the compiler for the Rust programming language, provided by the project itself. Compilers take your source code and produce binary code, either as a library or executable.
+
+
