@@ -64,3 +64,22 @@ fn main() {
     println!("Hello, world!");
 }
 ```
+
+Different from the code above rustc, Cargo generator a Cargo.toml file and put the code into src direcotry.
+
+### build
+
+```bash
+hello_cargo bean $ cargo build
+   Compiling hello_cargo v0.1.0 (rust/projects/hello_cargo)
+    Finished dev [unoptimized + debuginfo] target(s) in 6.18s
+```
+
+### build and run
+
+```bash
+hello_cargo bean $ cargo run
+    Finished dev [unoptimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/hello_cargo`
+Hello, world!
+```
