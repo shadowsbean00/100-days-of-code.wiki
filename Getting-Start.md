@@ -15,4 +15,13 @@ rustc
 
 rustc is the compiler for the Rust programming language, provided by the project itself. Compilers take your source code and produce binary code, either as a library or executable.
 
+```bash
+fn main() {
+    println!("Hello, world!");
+}
+hello_world bean $ rustc main.rs
+hello_world bean $ ./main 
+Hello, world!
+```
+
 
