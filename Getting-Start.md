@@ -1,7 +1,7 @@
 rustup
 ============
 
-a command line tool for managing Rust versions and associated tools.
+rustup is a command line tool for managing Rust versions and associated tools.
 
 check whether or not have installed Rust correctly
 
