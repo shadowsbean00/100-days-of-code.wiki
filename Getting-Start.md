@@ -79,7 +79,8 @@ hello_cargo bean $ cargo build
 
 ```bash
 hello_cargo bean $ cargo run
-    Finished dev [unoptimized + debuginfo] target(s) in 0.01s
+   Compiling hello_cargo v0.1.0 (rust/projects/hello_cargo)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.33s
      Running `target/debug/hello_cargo`
-Hello, world!
+Hello, world!!
 ```
