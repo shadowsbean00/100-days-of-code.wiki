@@ -24,4 +24,21 @@ hello_world bean $ ./main
 Hello, world!
 ```
 
+Cargo 
+============
 
+Cargo is the Rust package manager. 
+
+Cargo downloads your Rust package’s dependencies, compiles your packages, makes distributable packages, and uploads them to crates.io
+
+```bash
+hello_world bean $ cargo --version
+cargo 1.42.0 (86334295e 2020-01-31)
+```
+
+### create project with cargo
+
+```bash
+projects bean $ cargo new hello_cargo
+     Created binary (application) `hello_cargo` package
+```
