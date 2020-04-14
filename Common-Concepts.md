@@ -1,5 +1,6 @@
 
 - [immutable](https://github.com/shadowsbean00/100-days-of-code/wiki/Common-Concepts#immutable)
+- [Data Type](https://github.com/shadowsbean00/100-days-of-code/wiki/Common-Concepts#data_type)
 
 
 immutable 
@@ -61,4 +62,7 @@ This program above first binds x to a value of 5. Then it shadows x by repeating
 
 - compile-time error happens if we accidentally try to reassign to a variable without using the let keyword.
 - use the let keyword again, we can change the type of the value but reuse the same name.
+
+data_type
+============
 
