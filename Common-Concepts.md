@@ -1,0 +1,56 @@
+immutable & mutability 
+============
+
+In rust, variables are immutable by default.
+
+You can make them mutability by add mut in front of the variable name.
+
+```rust
+fn main() {
+    let x = 5;
+    println!("The value of x is: {}", x);
+    x = 6;
+    println!("The value of x is: {}", x);
+}
+```
+```bash
+variables bean $ cargo build
+error[E0384]: cannot assign twice to immutable variable `x`
+ --> src/main.rs:4:5
+  |
+2 |     let x = 5;
+  |         -
+  |         |
+  |         first assignment to `x`
+  |         help: make this binding mutable: `mut x`
+3 |     println!("The value of x is: {}", x);
+4 |     x = 6;
+  |     ^^^^^ cannot assign twice to immutable variable
+```
+
+### difference between variable & constants
+
+- constants are not allowed to use mut, they are always immutable.
+- declare constants using const instead of let.
+- the type of constants must be annotated.
+- constants can be declared in any scope.
+- constants may be set only to a constant expression.
+
+### shadowing
+
+```rust
+  fn main() {
+     let x = 5;
+     println!("The value of x is: {}", x);
+     let x = x + 1;
+     println!("The value of x is: {}", x);
+  }
+```
+
+This program above first binds x to a value of 5. Then it shadows x by repeating let x = 
+
+#### shadowing & mut
+
+- compile-time error happens if we accidentally try to reassign to a variable without using the let keyword let.
+- use the let keyword again, we can change the type of the value but reuse the same name.
+
