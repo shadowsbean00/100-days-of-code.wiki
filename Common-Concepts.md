@@ -40,6 +40,10 @@ error[E0384]: cannot assign twice to immutable variable `x`
 - constants can be declared in any scope.
 - constants may be set only to a constant expression.
 
+```rust
+const MAX_POINTS: u32 = 100_000;
+```
+
 ### shadowing
 
 ```rust
