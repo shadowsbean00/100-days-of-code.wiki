@@ -1,4 +1,8 @@
-immutable & mutability 
+
+- [immutable](https://github.com/shadowsbean00/100-days-of-code/wiki/Common-Concepts#immutable)
+
+
+immutable 
 ============
 
 In rust, variables are immutable by default.
