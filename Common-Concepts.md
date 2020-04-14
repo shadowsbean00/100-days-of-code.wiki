@@ -59,6 +59,6 @@ This program above first binds x to a value of 5. Then it shadows x by repeating
 
 #### shadowing & mut
 
-- compile-time error happens if we accidentally try to reassign to a variable without using the let keyword let.
+- compile-time error happens if we accidentally try to reassign to a variable without using the let keyword.
 - use the let keyword again, we can change the type of the value but reuse the same name.
 
