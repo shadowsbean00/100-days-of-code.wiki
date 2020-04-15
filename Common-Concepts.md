@@ -3,7 +3,7 @@
 - [Data Type](https://github.com/shadowsbean00/100-days-of-code/wiki/Common-Concepts#data_type)
 
 
-immutable 
+Immutable 
 ============
 
 In rust, variables are immutable by default.
