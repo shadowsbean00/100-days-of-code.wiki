@@ -68,7 +68,5 @@ data_type
 
 Rust is a statically typed language, most times, the compiler can usually infer what type we want to use based on the value and how we use it.
 
-|signed | unsigned |
-| -(2n - 1) to 2n - 1 - 1 | 0 to 2n - 1 |
 
 ![Date Type](https://github.com/shadowsbean00/100-days-of-code/blob/master/img/rust/data_type.png)
