@@ -1,6 +1,7 @@
 
 - [immutable](https://github.com/shadowsbean00/100-days-of-code/wiki/Common-Concepts#immutable)
 - [Data Type](https://github.com/shadowsbean00/100-days-of-code/wiki/Common-Concepts#data_type)
+- [Functions](https://github.com/shadowsbean00/100-days-of-code/wiki/Common-Concepts#functions)
 
 
 Immutable 
@@ -70,3 +71,47 @@ Rust is a statically typed language, most times, the compiler can usually infer 
 
 
 ![Date Type](https://github.com/shadowsbean00/100-days-of-code/blob/master/img/rust/data_type.png)
+
+functions
+============
+
+In function signatures, must declare the type of each parameter.
+
+Rust is an expression-based language.
+
+### statements & expression
+
+- Statements are instructions that perform some action and do not return a value. 
+- Expressions evaluate to a resulting value.
+
+Function bodies are made up of a series of statements optionally ending in an expression.
+
+```rust
+fn main() {            # function definitions is a statement
+     let x = 5;        # let is a statement 
+ 
+     let y = {         # {} create a new scope is a expression
+         let x = 3;
+         x + 1         # expressions do not include ending semicolons
+                       # adding a semicolon to the end of an expression will turn it into a statement and not will return a value
+     };
+ 
+     println!("The value of x is: {}, y is: {}", x, y);
+ }
+```
+
+### return values
+
+In Rust, the return value of the function is synonymous with the value of the final expression in the block of the body of a function.
+
+We can return early from a function by using the return keyword and specifying a value, but most functions return the last expression implicitly.
+
+```rust
+fn five() -> i32 {    # we can declare function return type after an arrow (->)
+     5                # an expression with no ; it is also the function's return value
+ }
+ fn main() {
+     let x = five();
+     println!("The value of x is: {}", x);
+ }
+```
