@@ -2,6 +2,7 @@
 - [immutable](https://github.com/shadowsbean00/100-days-of-code/wiki/Common-Concepts#immutable)
 - [Data Type](https://github.com/shadowsbean00/100-days-of-code/wiki/Common-Concepts#data_type)
 - [Functions](https://github.com/shadowsbean00/100-days-of-code/wiki/Common-Concepts#functions)
+- [Control Flow](https://github.com/shadowsbean00/100-days-of-code/wiki/Common-Concepts#control_flow)
 
 
 Immutable 
@@ -115,3 +116,72 @@ fn five() -> i32 {    # we can declare function return type after an arrow (->)
      println!("The value of x is: {}", x);
  }
 ```
+
+control_flow
+============
+
+### if
+
+Rust will not automatically try to convert non-Boolean types to a Boolean. We must be explicit and always provide if with a Boolean as its condition
+
+```rust
+fn main() {
+     let number = 3;
+ 
+     if number {
+         println!("true");
+     } else {
+         println!("false");
+     }
+ }
+```bash
+branches bean $ cargo build
+   Compiling branches v0.1.0 (/rust/projects/branches)
+error[E0308]: mismatched types
+ --> src/main.rs:4:8
+  |
+4 |     if number {
+  |        ^^^^^^ expected `bool`, found integer
+
+error: aborting due to previous error
+```
+
+if is an expression, so we can use it on the right side of a let statement.
+
+```rust
+ fn main() {
+     let number = 3;
+ 
+      let x = if number != 0 {
+          5
+      } else {
+          6
+      };
+  
+      println!("The value of x is: {}", x);
+  }
+```
+
+### loop
+
+We can add the value returned after the break expression we use to stop the loop.
+
+```rust
+ fn main() {
+     let mut counter = 0;
+ 
+     let result = loop {
+         counter += 1;
+         if counter == 10 {
+             break counter * 2;
+         }
+     };
+ 
+     println!("The result is {}", result);
+ }
+```
+
+### while
+
+### for
+
