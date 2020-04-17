@@ -1,8 +1,7 @@
 - [Ownership](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#ownership)
 
 ownership
-
-############
+------------
 
 ### ownership rules
 
@@ -24,7 +23,42 @@ A scope is the range within a program for which an item is valid.
 - When s comes into scope, it is valid.
 - It remains valid until it goes out of scope.
 
+### move
 
+```rust
+ fn main() {
+     let s1 = String::from("hello");
+     let s2 = s1;
+     println!("{} world!", s1);
+ }
+#cargo build
+warning: unused variable: `s2`
+ --> src/main.rs:3:9
+  |
+3 |     let s2 = s1;
+  |         ^^ help: consider prefixing with an underscore: `_s2`
+  |
+  = note: `#[warn(unused_variables)]` on by default
+
+error[E0382]: borrow of moved value: `s1`
+ --> src/main.rs:4:27
+  |
+2 |     let s1 = String::from("hello");
+  |         -- move occurs because `s1` has type `std::string::String`, which does not implement the `Copy` trait
+3 |     let s2 = s1;
+  |              -- value moved here
+4 |     println!("{} world!", s1);
+  |                           ^^ value borrowed here after move
+```rust
+```rust
+ fn main() {
+     let s1 = "hello";
+     let s2 = s1;
+     println!("{} world!", s1);
+ }
+ #cargo run
+ hello world!
+```
 ############
 
 ############
