@@ -67,6 +67,31 @@ What happend?
 String is allocated on the heap, and string literals is hardcoded into our program.
 
 Rust will never automatically create “deep” copies of your data. 
+
+Types such as integers that have a known size at compile time are stored entirely on the stack.
+
+If a type has the Copy trait, an older variable is still usable after assignment.
+
+Here are some of the types that are Copy:
+
+- All the integer types, such as u32.
+- The Boolean type, bool, with values true and false.
+- All the floating point types, such as f64.
+- The character type, char.
+- Tuples, if they only contain types that are also Copy. For example, (i32, i32) is Copy, but (i32, String) is not.
+
+### clone
+
+```rust
+fn main() {
+    let s1 = String::from("hello");
+    let s2 = s1.clone();
+    println!("s1 = {}, s2 = {}", s1, s2);
+}
+#cargo run
+s1 = hello, s2 = hello
+```
+
 ############
 
 ############
