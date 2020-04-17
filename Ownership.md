@@ -62,7 +62,7 @@ error[E0382]: borrow of moved value: `s1`
 ```
 What happend?
 
-![]()
+![move](https://github.com/shadowsbean00/100-days-of-code/blob/master/img/rust/String-move.svg)
 
 String is allocated on the heap, and string literals is hardcoded into our program.
 
