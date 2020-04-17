@@ -1,5 +1,7 @@
 - [Ownership](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#ownership)
 - [Ownership and Functions](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#ownership_functions)
+- [References](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#references)
+- [Mutable Reference](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#mutable_references)
 
 ownership
 ------------
@@ -172,4 +174,69 @@ fn takes_and_gives_back(a_string: String) -> String { // a_string comes into
     a_string  // a_string is returned and moves out to the calling function
 }
 ```
+references
 ------------
+
+We call having references as function parameters borrowing.
+
+Because references does not own the value, the value it points to will not be dropped when the reference goes out of scope.
+
+```rust
+fn main() {
+    let s1 = String::from("hello");
+
+    let len = calculate_length(&s1);
+
+    println!("The length of '{}' is {}.", s1, len);
+}
+fn calculate_length(s: &String) -> usize { // s is a reference to a String
+    s.len()
+} // Here, s goes out of scope. But because it does not have ownership of what
+  // it refers to, nothing happens.
+```
+
+mutable_references
+------------
+
+```rust
+fn main() {
+    let s1 = String::from("hello"); // let mut s1
+    change(&s1);  // change(&mut s)
+}
+fn change(some_string: &String) { // &mut String
+    some_string.push_str(", world");
+}
+#cargo build
+error[E0596]: cannot borrow `*some_string` as mutable, as it is behind a `&` reference
+ --> src/main.rs:6:5
+  |
+5 | fn change(some_string: &String) {
+  |                        ------- help: consider changing this to be a mutable reference: `&mut std::string::String`
+6 |     some_string.push_str(", world");
+  |     ^^^^^^^^^^^ `some_string` is a `&` reference, so the data it refers to cannot be borrowed as mutable
+
+error: aborting due to previous error
+```
+
+References have one big restriction: you can have only one mutable reference to a particular piece of data in a particular scope.
+
+```rust
+fn main() {
+    let mut s = String::from("hello");
+    let r1 = &mut s;
+    let r2 = &mut s;
+
+    println!("{}, {}", r1, r2);
+}
+#cargo build
+error[E0499]: cannot borrow `s` as mutable more than once at a time
+ --> src/main.rs:4:14
+  |
+3 |     let r1 = &mut s;
+  |              ------ first mutable borrow occurs here
+4 |     let r2 = &mut s;
+  |              ^^^^^^ second mutable borrow occurs here
+5 | 
+6 |     println!("{}, {}", r1, r2);
+  |                        -- first borrow later used here
+```
