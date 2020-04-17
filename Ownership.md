@@ -49,7 +49,8 @@ error[E0382]: borrow of moved value: `s1`
   |              -- value moved here
 4 |     println!("{} world!", s1);
   |                           ^^ value borrowed here after move
-```rust
+```
+
 ```rust
  fn main() {
      let s1 = "hello";
@@ -59,6 +60,13 @@ error[E0382]: borrow of moved value: `s1`
  #cargo run
  hello world!
 ```
+What happend?
+
+![]()
+
+String is allocated on the heap, and string literals is hardcoded into our program.
+
+Rust will never automatically create “deep” copies of your data. 
 ############
 
 ############
