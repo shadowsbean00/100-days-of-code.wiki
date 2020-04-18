@@ -240,3 +240,26 @@ error[E0499]: cannot borrow `s` as mutable more than once at a time
 6 |     println!("{}, {}", r1, r2);
   |                        -- first borrow later used here
 ```
+
+We also cannot have a mutable reference while we have an immutable one.
+
+```rust
+fn main() {
+    let mut s = String::from("hello");
+    let r1 = &s;
+    let r2 = &s;
+    let r3 = &mut s;
+    println!("{},{},{}", r1, r2, r3);
+}
+#cargo build
+error[E0502]: cannot borrow `s` as mutable because it is also borrowed as immutable
+ --> src/main.rs:5:14
+  |
+3 |     let r1 = &s;
+  |              -- immutable borrow occurs here
+4 |     let r2 = &s;
+5 |     let r3 = &mut s;
+  |              ^^^^^^ mutable borrow occurs here
+6 |     println!("{},{},{}", r1, r2, r3);
+  |                          -- immutable borrow later used here
+```
