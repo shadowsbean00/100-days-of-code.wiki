@@ -1,8 +1,15 @@
+
 - [Ownership](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#ownership)
 - [Ownership and Functions](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#ownership_functions)
 - [References](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#references)
 - [Mutable Reference](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#mutable_references)
 - [References Rules](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#references_rules)
+
+Ref
+- [Ownership in Rust Part1](https://medium.com/@thomascountz/ownership-in-rust-part-1-112036b1126b)
+- [Ownership in Rust Part2](https://medium.com/@thomascountz/ownership-in-rust-part-2-c3e1da89956e)
+
+
 
 ownership
 ------------
