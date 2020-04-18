@@ -2,6 +2,7 @@
 - [Ownership and Functions](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#ownership_functions)
 - [References](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#references)
 - [Mutable Reference](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#mutable_references)
+- [References Rules](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#references_rules)
 
 ownership
 ------------
@@ -263,3 +264,9 @@ error[E0502]: cannot borrow `s` as mutable because it is also borrowed as immuta
 6 |     println!("{},{},{}", r1, r2, r3);
   |                          -- immutable borrow later used here
 ```
+
+references_rules
+------------
+
+- At any given time, you can have either one mutable reference or any number of immutable references.
+- References must always be valid.
