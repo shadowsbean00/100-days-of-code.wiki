@@ -4,6 +4,7 @@
 - [References](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#references)
 - [Mutable Reference](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#mutable_references)
 - [References Rules](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#references_rules)
+- [String Slice](https://github.com/shadowsbean00/100-days-of-code/wiki/Ownership#string_slice)
 
 Ref
 - [Ownership in Rust Part1](https://medium.com/@thomascountz/ownership-in-rust-part-1-112036b1126b)
@@ -277,3 +278,21 @@ references_rules
 
 - At any given time, you can have either one mutable reference or any number of immutable references.
 - References must always be valid.
+
+string_slice
+------------
+
+Another data type that does not have ownership is the slice. Slices let you reference a contiguous sequence of elements in a collection rather than the whole collection.
+
+A string slice is a reference to part of a String.
+
+```rust
+fn main() {
+    let s = String::from("hello world");
+    let hello = &s[0..5];
+    let world = &s[6..11];
+    println!("{},{},{}", s, hello, world);
+}
+```
+
+This is similar to taking a reference to the whole String but with the extra [0..5] bit. Rather than a reference to the entire String, it’s a reference to a portion of the String.
